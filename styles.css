@@ -51,7 +51,7 @@ body {
 }
 
 .tree-item {
-  padding: 4px 0;
+  padding: 4px 8px;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -59,6 +59,10 @@ body {
 }
 .tree-item:hover {
   background: #2d2d2d;
+}
+
+.tree-item.active {
+  background: #1a1a1b;
 }
 
 .tree-item i {

@@ -151,7 +151,7 @@ function renderTree(items, container) {
   items.forEach((item) => {
     // Tạo element cho file/folder
     const itemElement = document.createElement("div");
-    itemElement.className = `tree-item ${item.type} ${item.isOpen ? "open" : ""}`;
+    itemElement.className = `tree-item ${item.type} ${item.isOpen ? "active" : ""}`;
 
     const iconElement = document.createElement("i");
     if (item.type === "folder") {
