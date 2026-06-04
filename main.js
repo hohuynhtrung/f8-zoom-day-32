@@ -47,6 +47,16 @@ let fileSystem = [
     type: "folder",
     isOpen: false,
     children: [
+      {
+        id: 100,
+        name: "custom",
+        type: "folder",
+        isOpen: false,
+        children: [
+          { id: 101, name: "useAuth.js", type: "file" },
+          { id: 102, name: "useTheme.js", type: "file" },
+        ],
+      },
       { id: 18, name: "useFetch.js", type: "file" },
       { id: 19, name: "useLocalStorage.js", type: "file" },
     ],
@@ -77,6 +87,8 @@ let fileSystem = [
           { id: 27, name: "helper.test.js", type: "file" },
         ],
       },
+      { id: 103, name: "setup.js", type: "file" },
+      { id: 104, name: "config.js", type: "file" },
     ],
   },
   {
@@ -151,7 +163,7 @@ function renderTree(items, container) {
   items.forEach((item) => {
     // Tạo element cho file/folder
     const itemElement = document.createElement("div");
-    itemElement.className = `tree-item ${item.type} ${item.isOpen ? "active" : ""}`;
+    itemElement.className = `tree-item ${item.type} ${item.isOpen ? "active" : ""} ${item.id === selectedId ? "selected" : ""}`;
 
     const iconElement = document.createElement("i");
     if (item.type === "folder") {
@@ -322,9 +334,9 @@ function deleteItemById(id, items) {
     items.splice(index, 1);
     return true;
   }
-  for (let tiem of items) {
-    if (tiem.children) {
-      const deleted = deleteItemById(id, tiem.children);
+  for (let item of items) {
+    if (item.children) {
+      const deleted = deleteItemById(id, item.children);
       if (deleted) return true;
     }
   }
